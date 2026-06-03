@@ -1,0 +1,14 @@
+services:
+  nginx:
+    build:
+      context: .
+      # nginx のバージョンを変えたいときはここを上書きする
+      # (vendored ビルドと runtime イメージの両方に効く)
+      args:
+        NGX_VERSION: "1.28.3"
+        DEBIAN_RELEASE: "trixie"
+    ports:
+      - "8000:8000"
+    volumes:
+      # nginx.conf を編集したら `docker compose restart` で即反映 (再ビルド不要)
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro

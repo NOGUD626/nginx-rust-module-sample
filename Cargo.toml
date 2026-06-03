@@ -1,0 +1,23 @@
+[package]
+name = "ngx-curl"
+version = "0.1.0"
+# 0.5.0 の example コードは edition 2021 スタイル (no_mangle / addr_of!) のため 2021 を使う
+edition = "2021"
+publish = false
+
+[lib]
+# 動的モジュール (.so) を生成する。出力名は libngx_curl.so になる
+name = "ngx_curl"
+crate-type = ["cdylib"]
+
+[features]
+# export-modules は ngx 側ではなく「自分の crate」で定義する feature。
+# cargo 単体 (nginx ビルドシステム外) で cdylib を作るとき、
+# ngx_modules テーブルを自前生成するために必須。default で常時有効化する。
+default = ["export-modules"]
+export-modules = []
+
+[dependencies]
+# vendored: nginx 1.28.3 のソースを取得・ビルドしてリンクする (環境構築不要)
+# std    : 標準ライブラリ API (alloc も含む)
+ngx = { version = "0.5", default-features = false, features = ["std", "vendored"] }
